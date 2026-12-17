@@ -34,7 +34,7 @@ url: https://4d617474.github.io/
 baseurl: /
 
 # Build settings
-theme: minima
+# theme: minima
 plugins:
   - jekyll-feed
   - jekyll-sitemap
