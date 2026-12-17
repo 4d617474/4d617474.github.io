@@ -1,0 +1,31 @@
+<nav>
+  <div class="nav-container">
+    <div class="nav-item unselectable" id="nav-logo">
+      <img src="/assets/images/mdsgn-02.svg" alt="logo">
+    </div>
+    <hr />
+    {% for item in site.data.navigation %}
+      <a href="{{ item.link }}">
+        <div class="nav-item btn{% if page.url == item.link %} current unselectable{% endif %}{% if item.subdomain == true %} subdomain{% endif %}{% if item.subsubdomain == true %} subsubdomain{% endif %}">
+          {% if item.subdomain == true or item.subsubdomain == true %}
+            {% if item.subsubdomain == true %}
+              <div class="nav-subd-break"></div>
+            {% endif %}
+            <div class="nav-subd-icon"></div>
+          {% endif %}
+          <div class="nav-item-name">
+            {{ item.name }}
+          </div>  
+        </div>
+      </a>
+    {% endfor %}
+    <hr />
+    <div class="nav-item unselectable" id="copyright">
+      Copyright &copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved.
+    </div>
+  </div>
+  
+  {% comment %} <div class="nav-space"></div> {% endcomment %}
+  {% comment %} {% include footer.html %} {% endcomment %}
+</nav>
+{% comment %} {% if item.subdomain == true %} subdomain{% endif %} {% endcomment %}

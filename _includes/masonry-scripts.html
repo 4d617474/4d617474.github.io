@@ -1,0 +1,49 @@
+<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+<script defer>
+  const FPS = 10;
+  const INTERVAL = 1000/FPS;
+
+
+  const grid = document.getElementById("gallery");
+  const msnry = new Masonry( grid, {
+    itemSelector: '.grid-item',
+    columnWidth: '.grid-sizer',
+    percentPosition: true,
+    horizontalOrder: true,
+    transitionDuration: INTERVAL,
+    // fitWidth: true
+    // stagger: 3000
+  });
+  
+
+  let lastRun = 0;
+  let rafId = null;
+
+
+
+  window.addEventListener('resize', (e) => {
+    if (rafId) return;
+
+    rafId = requestAnimationFrame((now) => {
+      rafId = null;
+      if (now - lastRun >= INTERVAL) {
+        lastRun = now;
+        msnry.layout();
+      }
+    });
+  });
+
+
+
+
+  imagesLoaded( grid ).on( 'progress', function() {
+    // layout Masonry after each image loads
+    msnry.layout();
+  });
+  
+  // console.log("hi");
+  setTimeout(function(){
+    msnry.layout();
+  }, 200);
+</script>
