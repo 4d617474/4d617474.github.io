@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title }}</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    {% feed_meta %}
+    {% seo %}
+  </head>
+  <body>
+
+    <div id="dp"></div>
+    {% comment %} {{ page.categories |  join: ' > ' }} > {{ page.title | downcase  }} {% endcomment %}
+    {% include navigation.html %}
+    {% comment %} <div id="title">{% for item in page.categories %}
+        <a href="/{{ item }}.html" class="title-link">{{ item }}</a> > 
+      {% endfor %}{{ page.title | downcase }}</div> {% endcomment %}
+    <div id="content-container">
+      <div id="content">
+        {{ content }}
+      </div>
+    </div>
+    {% comment %} {% include viewer.html %} {% endcomment %}
+  </body>
+
+</html>

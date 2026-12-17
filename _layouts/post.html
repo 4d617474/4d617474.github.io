@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<header>
+
+  <a id="back" class="post-button">
+    <img src="/assets/images/back.svg" alt="back">
+  </a>
+  
+  <h1>{{ page.title | downcase }}</h1>
+  <a id="previous" class="post-button" href="{{ page.next.url }}">
+    <img src="/assets/images/previous.svg" alt="previous">
+  </a>
+  <a id="next" class="post-button" href="{{ page.previous.url }}">
+    <img src="/assets/images/next.svg" alt="next">
+  </a>
+</header>
+
+
+<div id="post-content" {% if page.type =="B" %}class="B"{% endif %}>
+  {{ content }}
+</div>
+
+<script>
+  document.getElementById("back").addEventListener("click", () => {
+    window.location.href = sessionStorage.getItem("previous_category");
+    window.history.back();
+  });
+
+  
+  function galleryNoHistory(e) {
+    window.location.replace(e.currentTarget.href);
+    e.preventDefault();
+  }
+  
+  document.getElementById("previous").addEventListener("click", galleryNoHistory);
+  document.getElementById("next").addEventListener("click", galleryNoHistory);
+  
+</script>
+
+  

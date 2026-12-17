@@ -1,0 +1,35 @@
+- name: home
+  link: /
+
+- name: gallery
+  link: /gallery.html
+  
+- name: graphic_design
+  link: /graphic_design.html
+  subdomain: true
+
+- name: photography
+  link: /photography.html
+  subdomain: true
+
+- name: animals
+  link: /animals.html
+  subsubdomain: true
+
+- name: nature
+  link: /nature.html
+  subsubdomain: true
+
+- name: world
+  link: /world.html
+  subsubdomain: true
+
+- name: about_me
+  link: /about.html
+  
+- name: pricing
+  link: /pricing.html
+
+- name: contact
+  link: /contact.html
+
