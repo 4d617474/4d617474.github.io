@@ -1,0 +1,57 @@
+---
+title: home
+---
+
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Home</title>
+  </head>
+  <body>
+    {% comment %} {% include index.md %} {% endcomment %}
+
+    <div id="home">
+      <video autoplay muted loop id="">
+        <source src="/assets/videos/background_1.mp4" type="video/mp4">
+      </video>
+      <h1>Creating something beautiful, together.</h1>
+      <h2>Communication is key.</h2>
+      <div class="imgIntro">
+        <img src="/assets/images/intro/intro_A.png" alt="">
+      </div>
+      <p>Asking the right questions, sharing your ideas, it is all necessecary to bring you the best result you can get, this process continues until the product is complete.</p>
+      <h2>From research to shapes.</h2>
+      <div class="imgIntro">
+        <img src="/assets/images/intro/intro_B.png" alt="">
+      </div>
+      <p>Research is fundamental to develop your project, and that's how it takes shape.</p>
+      <h2>Balance is crucial.</h2>
+      <div class="imgIntro">
+        <img src="/assets/images/intro/intro_C.png" alt="">
+      </div>
+      <p>Doing everything to establish a balanced design, that will appeal to every eyes.</p>
+      <h2>Colors.</h2>
+      <p>idk</p>
+      <h2>Explore my latest posts:</h2>
+    </div>    
+    <div class="grid" id="gallery">
+      {% for post in site.posts %}
+        {% if post.display %}
+           <a href="{{ post.url }}">
+          <div class="grid-sizer"></div>
+          <div class="grid-item testa">
+            <img class="gallery-thumbnail" src="{{ post.thumbnail }}" alt="{{ post.title }} thumbnail" />
+            {% if post.display_name %}<p>{{ post.display_name }}</p>{% endif %}
+          </div>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    
+    {% include masonry-scripts.html %}
+
+
+  </body>
+</html>

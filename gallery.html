@@ -1,0 +1,15 @@
+---
+title: gallery
+---
+<div class="grid" id="gallery">
+  {% for post in site.posts %}
+    <a href="{{ post.url }}">
+      <div class="grid-sizer"></div>
+      <div class="grid-item testa">
+        <img class="gallery-thumbnail" src="{{ post.thumbnail }}" alt="{{ post.title }} thumbnail" />
+        {% if post.display_name %}<p>{{ post.display_name }}</p>{% endif %}
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{% include masonry-scripts.html %}
