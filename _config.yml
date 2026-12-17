@@ -31,12 +31,25 @@ github_username:  jekyll
 
 domain: 4d617474.github.io
 url: https://4d617474.github.io/
-baseurl: /testpage/
+baseurl: /
 
 # Build settings
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
 
 # Exclude from processing.
 # The following items will not be processed, by default.
