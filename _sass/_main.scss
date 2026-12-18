@@ -1,4 +1,4 @@
-@use "nav" as n;
+// @use "nav" as n;
 
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 html {
@@ -115,9 +115,9 @@ h1 {
 }
 
 .btn {
-  border-width: n.$bWidth;
+  border-width: $bWidth;
 	border-style: solid;
-  border-image: n.$bImg;
+  border-image: $bImg;
 	border-color:transparent !important;
 	border-image-outset: 1px;
   outline:1px solid white;
@@ -126,7 +126,7 @@ h1 {
 	transition-property:all;
 }
 .btn:not(.unselectable):hover {
-  box-shadow: n.$shadow;
+  box-shadow: $shadow;
 
 }
 // .btn:active {
@@ -174,13 +174,13 @@ nav {
 .nav-item,.current,.subdomain {
   // margin-bottom: 10px;
   position:relative;
-  padding: 4px calc(20px - n.$bWidth);
+  padding: 4px calc(20px - $bWidth);
   background-color: #16151500;
   outline: 1px solid #1F1F1F00;
   font-weight: 800;
   font-size:2em;
   transition: opacity 80ms, background-color 80ms;
-  height:calc(40px - n.$bWidth);
+  height:calc(40px - $bWidth);
   // width: 100%;
   color: #fff;
   opacity: .5;
@@ -194,12 +194,12 @@ nav {
   width: 30%;
   transition: all .312s;
   position: absolute !important;
-  top: calc(0px - (n.$subdIconWidth / 2));
+  top: calc(0px - ($subdIconWidth / 2));
   // top: 2px;
   left: unset;
-  right: calc(00px - (n.$subdIconWidth / 2)) !important;
+  right: calc(00px - ($subdIconWidth / 2)) !important;
   // right: 2px !important;
-  height: calc(100% + n.$subdIconWidth);
+  height: calc(100% + $subdIconWidth);
   // top:0;
   // right:0;
   opacity: 0;
@@ -225,8 +225,8 @@ nav {
 .nav-item::after {
   content: '';
   height: 10px;
-  width: calc(100% + (n.$bWidth * 2));
-  margin-left:calc(0px - n.$bWidth);
+  width: calc(100% + ($bWidth * 2));
+  margin-left:calc(0px - $bWidth);
   position: absolute !important;
   background-size: inherit;
   bottom: 0px !important;
@@ -281,29 +281,29 @@ nav {
   font-weight: 100;
 }
 .subdomain .nav-item-name,.subsubdomain .nav-item-name {
-  width:calc(100% - n.$subdIconWidth);
+  width:calc(100% - $subdIconWidth);
   float:left;
 
 }
 .nav-subd-icon, .nav-subd-break {
   position: relative;
   float:left;
-  background-image:n.$subdIconImg;
+  background-image:$subdIconImg;
   background-size:contain;
   background-repeat: no-repeat;
   height:20px;
-  width:n.$subdIconWidth;
+  width:$subdIconWidth;
 }
 .nav-subd-break {
-  background-image:n.$subdBreakImg;
+  background-image:$subdBreakImg;
 }
 // .subsubdomain .nav-subd-icon {
 // }
 .current .nav-subd-icon {
-  background-image: n.$subdIconImgAlt;
+  background-image: $subdIconImgAlt;
 }
 .subsubdomain .nav-item-name {
-  width:calc(100% - (n.$subdIconWidth * 2));
+  width:calc(100% - ($subdIconWidth * 2));
 }
 // .nav-item:hover {
 //   padding:0px 14px 8px 6px;
